@@ -1,0 +1,363 @@
+:root {
+  --bg: #0b0d12;
+  --surface: rgba(17, 22, 27, 0.9);
+  --surface-accent: rgba(46, 54, 68, 0.65);
+  --primary: #66d9ff;
+  --primary-soft: rgba(102, 217, 255, 0.2);
+  --accent: #ff6fb7;
+  --text: #f5f8ff;
+  --text-muted: rgba(245, 248, 255, 0.72);
+  --border: rgba(102, 217, 255, 0.18);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(102, 217, 255, 0.08), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 111, 183, 0.08), transparent 35%), var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  padding: 1.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 2.5vw + 1.5rem, 3.25rem);
+  margin: 0;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.controls-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .controls-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.toggle {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  transition: all 0.18s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.toggle.active {
+  color: var(--text);
+  background: var(--primary-soft);
+  border-color: rgba(102, 217, 255, 0.4);
+  box-shadow: 0 12px 30px rgba(102, 217, 255, 0.12);
+}
+
+.toggle:hover {
+  border-color: rgba(102, 217, 255, 0.2);
+  color: var(--text);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 1.25rem;
+  gap: 1rem;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.metrics-grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+@media (min-width: 700px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.metric {
+  padding: 1.1rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.metric span:first-child {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.metric strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.table tbody td {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: top;
+}
+
+.row-highlight {
+  background: linear-gradient(90deg, rgba(102, 217, 255, 0.06), rgba(102, 217, 255, 0));
+}
+
+.plan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.plan-pill strong {
+  color: var(--primary);
+}
+
+.heatbar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.heatbar-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.25s ease;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.tag {
+  padding: 0.3rem 0.65rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.advisor-note {
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(102, 217, 255, 0.08);
+  border: 1px solid rgba(102, 217, 255, 0.2);
+  color: rgba(11, 220, 255, 0.85);
+  font-size: 0.9rem;
+}
+
+.scenario-grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.scenario-card {
+  padding: 1.2rem 1.4rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.scenario-card strong {
+  font-size: 1.05rem;
+}
+
+.scenario-card p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.scenario-card footer {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+
+.cta-bar {
+  margin-top: 2.6rem;
+  padding: 1.4rem 1.8rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, rgba(102, 217, 255, 0.18), rgba(102, 217, 255, 0.05));
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cta-bar strong {
+  font-size: 1.05rem;
+}
+
+.cta-bar button {
+  align-self: flex-start;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: #05121d;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.cta-bar button:hover {
+  transform: translateY(-1px);
+}
+
+.filters {
+  display: grid;
+  gap: 1rem;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.filters select,
+.filters input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.filters select:focus,
+.filters input:focus {
+  outline: 2px solid rgba(102, 217, 255, 0.35);
+  outline-offset: 0;
+}
+
+.table-wrapper {
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(102, 217, 255, 0.35) rgba(255, 255, 255, 0.05);
+}
+
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(102, 217, 255, 0.35);
+  border-radius: 6px;
+}
